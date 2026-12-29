@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RITIK NEW YEAR GIFT 2027</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;
+ background:radial-gradient(circle at top,#542477,#10051d 75%);
+ color:white;font-family:Arial,sans-serif;
+ text-align:center;padding:25px 16px
+}
+.container{max-width:440px;margin:auto}
+h1{color:#ffda7b;font-size:32px;margin:25px 0 12px}
+.sub{color:#d8c5eb;line-height:1.6}
+.tag{
+ color:#ffd76b;border:1px solid #eebc51;
+ padding:9px 17px;border-radius:30px;display:inline-block
+}
+.gift{
+ font-size:120px;margin:45px 0 30px;
+ display:inline-block;animation:float 2s infinite ease-in-out;
+ filter:drop-shadow(0 0 20px #ffbe4e)
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-14px)}
+}
+button{
+ width:100%;padding:15px;margin-top:12px;
+ background:transparent;border:2px solid #f5c45c;
+ border-radius:13px;color:#ffda7b;
+ font-size:16px;font-weight:bold;cursor:pointer;
+ transition:.2s
+}
+button:active{transform:scale(.95);background:#f5c45c;color:#24102e}
+button:disabled{opacity:.5}
+.card{
+ background:#ffffff10;border:1px solid #ffffff25;
+ padding:22px;border-radius:18px;margin-top:20px
+}
+.hidden{display:none}
+.amount{font-size:45px;color:#ffdb70;margin:15px}
+input{
+ width:100%;padding:14px;margin-top:15px;
+ border:1px solid #c8a5e8;border-radius:10px;
+ background:#ffffff12;color:white;font-size:16px
+}
+input::placeholder{color:#c6b6d5}
+.small{font-size:12px;color:#bdaecb;margin-top:20px;line-height:1.6}
+#status{color:#ffda7b}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="tag">✨ SPECIAL NEW YEAR EVENT ✨</div>
+
+<h1>HAPPY NEW YEAR<br>2027 🎉</h1>
+
+<p class="sub">
+नया साल, नई खुशियाँ!<br>
+आपके लिए एक खास सरप्राइज गिफ्ट है।
+</p>
+
+<div class="gift" id="gift">🎁</div>
+
+<button id="openBtn" onclick="openGift()">
+🎁 OPEN YOUR GIFT
+</button>
+
+<div class="card hidden" id="result">
+<h2>🎊 CONGRATULATIONS!</h2>
+<p style="margin-top:10px">आपका वर्चुअल इनाम:</p>
+
+<div class="amount" id="amount">₹0</div>
+
+<p>यह केवल डेमो इनाम है।</p>
+
+<div id="claimArea">
+<input id="upi" placeholder="Demo UPI ID (वास्तविक ID न डालें)">
+<button onclick="claim()">SUBMIT DEMO</button>
+<p id="status" class="small"></p>
+</div>
+</div>
+
+<div class="small">
+RITIK NEW YEAR GIFT 2027<br>
+Demo Website • No real money transfer
+</div>
+
+</div>
+
+<script>
+const today = new Date().toDateString();
+const savedDate = localStorage.getItem("giftDate");
+let opened = savedDate === today;
+
+function showSavedGift(){
+ const prize = localStorage.getItem("giftPrize");
+
+ document.getElementById("gift").innerText = "✨";
+ document.getElementById("openBtn").disabled = true;
+ document.getElementById("openBtn").innerText = "TODAY'S GIFT OPENED";
+
+ document.getElementById("amount").innerText = "₹" + prize;
+ document.getElementById("result").classList.remove("hidden");
+}
+
+function openGift(){
+ if(opened){
+  showSavedGift();
+  return;
+ }
+
+ opened = true;
+ const prize = Math.floor(Math.random()*10)+1;
+
+ localStorage.setItem("giftDate",today);
+ localStorage.setItem("giftPrize",prize);
+
+ document.getElementById("openBtn").disabled = true;
+ document.getElementById("openBtn").innerText = "OPENING GIFT...";
+
+ setTimeout(showSavedGift,800);
+}
+
+function claim(){
+ const value = document.getElementById("upi").value.trim();
+
+ if(value.length < 3){
+  document.getElementById("status").innerText =
+  "डेमो टेस्ट के लिए कोई सामान्य टेक्स्ट लिखें।";
+  return;
+ }
+
+ document.getElementById("status").innerText =
+ "डेमो सफल! कोई UPI ID सेव नहीं हुई और कोई भुगतान नहीं भेजा गया।";
+}
+
+window.onload = function(){
+ if(opened){
+  showSavedGift();
+ }
+};
+</script>
+
+</body>
+</html>
